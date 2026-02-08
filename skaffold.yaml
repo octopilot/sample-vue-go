@@ -1,0 +1,16 @@
+apiVersion: skaffold/v2beta29
+kind: Config
+metadata:
+  name: sample-vue-go
+build:
+  local: {}
+  artifacts:
+    - image: sample-vue-go-frontend
+      context: frontend
+      docker:
+        dockerfile: Dockerfile
+    - image: sample-vue-go-api
+      context: api
+      buildpacks:
+        builder: paketobuildpacks/builder-jammy-base
+deploy: {}
